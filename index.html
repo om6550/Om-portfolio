@@ -1,438 +1,277 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" data-theme="dark">
 <head>
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Om Panchal | AI Engineer Portfolio</title>
-
-    <link rel="stylesheet" href="style.css">
-
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Om Panchal | AI/ML Engineering Enthusiast</title>
+<meta name="description" content="Om Panchal, a B.Tech Information Technology student building AI/ML projects in computer vision, deep learning and LLM applications.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Om Panchal | AI/ML Engineering Enthusiast">
+<meta property="og:description" content="AI/ML projects in computer vision, deep learning and local LLM applications.">
+<meta property="og:image" content="https://om6550.github.io/Om-portfolio/assets/profile.jpeg">
+<meta property="og:url" content="https://om6550.github.io/Om-portfolio/">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{--bg:#020617;--surface:#0b1224;--ink:#e6ebf5;--muted:#93a0b8;--line:#1c2742;--accent:#38bdf8;--tint:#0c1a33;--on:#020617;--f:"Poppins","Segoe UI",system-ui,sans-serif}
+[data-theme=light]{--bg:#f4f6fb;--surface:#fff;--ink:#0f172a;--muted:#55627a;--line:#d6dcea;--accent:#0b63c5;--tint:#e5eefc;--on:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.7 var(--f)}
+a{color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.w{max-width:1008px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.nav b{font-weight:700}
+.menu{display:flex;gap:22px;list-style:none;margin:0;padding:0;align-items:center}
+.menu a{color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:600}.menu a:hover{color:var(--accent)}
+.ib{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;width:40px;height:40px;cursor:pointer;font-size:1.05rem}
+#burger{display:none}
+section{padding:88px 0 0}
+h1,h2,h3{margin:0;line-height:1.15}h2{font-size:clamp(1.6rem,3.4vw,2.2rem);margin-bottom:28px}
+p{margin:0 0 14px;max-width:66ch}
+.hero{max-width:960px;margin-inline:auto;min-height:clamp(520px,calc(100svh - 64px),720px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,48px);align-items:center;padding-block:24px}
+.hero p{max-width:46ch}
+h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:700;letter-spacing:-.02em}
+.role{font-size:1.3rem;font-weight:600;color:var(--accent);min-height:2em;margin:12px 0}
+#scene{width:100%;max-width:400px;justify-self:center;aspect-ratio:1/1;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:radial-gradient(circle at 50% 40%,var(--tint),transparent 70%);position:relative}
+#scene canvas{width:100%;height:100%;display:block;border-radius:12px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 16px}
+.btn{display:inline-block;padding:11px 20px;border-radius:8px;font-weight:600;font-size:.95rem;text-decoration:none;border:1.5px solid var(--accent);color:var(--accent);background:none;font-family:inherit;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{background:var(--tint);transform:translateY(-2px)}.btn.p{background:var(--accent);color:var(--on)}.btn.p:hover{opacity:.9;background:var(--accent)}
+.soc a{margin-right:18px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);background:var(--tint);border-radius:6px;padding:2px 10px;font-size:.85rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sk{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:18px}.sk h3{font-size:1rem;margin-bottom:6px;color:var(--accent)}.sk p{margin:0;font-size:.92rem;color:var(--muted)}
+.card{border:1px solid var(--line);background:var(--surface);border-radius:12px;margin-bottom:22px;overflow:hidden;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.card.f{border-left:4px solid var(--accent)}
+.ch{display:grid;grid-template-columns:280px 1fr;gap:24px;padding:22px}
+.shot{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.tile{aspect-ratio:16/10;border-radius:8px;border:1px dashed var(--line);background:var(--tint);display:grid;place-items:center;color:var(--accent);font-weight:700;text-align:center;padding:12px}
+.card h3{font-size:1.35rem;margin-bottom:8px}.sub{color:var(--muted);font-size:.9rem;margin-bottom:10px}
+details{border-top:1px solid var(--line);padding:0 22px}
+summary{cursor:pointer;padding:14px 0;font-weight:600;color:var(--accent)}
+.det{padding:0 0 20px;display:grid;grid-template-columns:1fr 1fr;gap:4px 32px}.det h4{margin:14px 0 4px;font-size:.95rem}.det p,.det ul{margin:0;color:var(--muted);font-size:.93rem}.det ul{padding-left:18px}
+.shots{padding:0 22px 22px}.shots h4{margin:0 0 10px;font-size:.95rem}.shotgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.shotgrid figure{margin:0}.shotgrid img{width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--line)}.shotgrid .empty{grid-column:1/-1;border:1px dashed var(--line);border-radius:8px;padding:22px;text-align:center;color:var(--muted);margin:0;max-width:none}.shotgrid:has(img) .empty{display:none}
+.ch.wide{grid-template-columns:1fr}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--line)}.tl li{position:relative;margin-bottom:24px}
+.tl li:before{content:"";position:absolute;left:-29px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.tl h3{font-size:1.05rem}.when{color:var(--muted);font-size:.88rem;margin:2px 0 6px}
+form{display:grid;gap:12px;max-width:520px}
+input,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+label{font-size:.9rem;font-weight:600}
+#top{position:fixed;right:20px;bottom:20px;opacity:0;pointer-events:none;transition:opacity .2s;background:var(--surface)}#top.on{opacity:1;pointer-events:auto}
+footer{margin-top:88px;border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.9rem}
+@media(max-width:820px){#burger{display:inline-block}.menu{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--bg);padding:16px 24px;border-bottom:1px solid var(--line);align-items:flex-start}.menu.open{display:flex}
+.hero,.about,.ch,.two,.det{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.hero{min-height:0}#scene{max-width:min(100%,340px)}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn{transition:none}}
+/* ABOUT: 3D profile + journey */
+#about{--v:#a78bfa;--glass:color-mix(in srgb,var(--surface) 62%,transparent)}
+[data-theme=light] #about{--v:#7c3aed}
+.abt{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,400px) 1fr;gap:64px;align-items:center}
+.abt:before{content:"";position:absolute;inset:-48px 0 0;z-index:-1;pointer-events:none;opacity:.5;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/44px 44px;-webkit-mask:radial-gradient(ellipse 70% 60% at 25% 45%,#000,transparent);mask:radial-gradient(ellipse 70% 60% at 25% 45%,#000,transparent)}
+.pf{perspective:1100px;width:100%;max-width:380px;justify-self:center;padding:0 0 28px}
+.fl{animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-10px)}}
+@keyframes bob{50%{transform:translateY(-7px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pc{--rx:0deg;--ry:0deg;position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .25s ease-out;border-radius:26px}
+.gl{position:absolute;inset:8%;border-radius:30px;background:linear-gradient(135deg,var(--accent),var(--v));filter:blur(38px);opacity:.38;transform:translateZ(-50px)}
+.bd{position:absolute;inset:0;border-radius:26px;overflow:hidden}
+.bd:before{content:"";position:absolute;inset:-50%;background:conic-gradient(var(--accent),var(--v),#06b6d4,var(--accent));animation:spin 8s linear infinite}
+.pi{position:relative;margin:2px;border-radius:24px;overflow:hidden;background:var(--surface);aspect-ratio:4/5}
+.pi img{width:100%;height:100%;object-fit:cover;display:block}
+.pi:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(2,6,23,.55));pointer-events:none}
+.noimg .pi img{display:none}.noimg .pi:before{content:"OP";position:absolute;inset:0;display:grid;place-items:center;font-size:4rem;font-weight:700;color:var(--accent)}
+.nm{position:absolute;left:18px;right:18px;bottom:-22px;padding:12px 16px;border-radius:16px;transform:translateZ(50px);background:color-mix(in srgb,var(--surface) 72%,transparent);border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));backdrop-filter:blur(14px);box-shadow:0 12px 30px rgba(2,6,23,.45)}
+.nm b{display:block;font-size:1.1rem;line-height:1.3}.nm span{font-size:.82rem;color:var(--accent);font-weight:600}
+.bg{position:absolute;z-index:2;transform:translateZ(80px)}
+.bg i{display:flex;align-items:center;gap:7px;font-style:normal;font-size:.78rem;font-weight:600;padding:6px 12px;border-radius:999px;white-space:nowrap;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);box-shadow:0 8px 22px rgba(2,6,23,.35);animation:bob 5s ease-in-out infinite;animation-delay:var(--d,0s)}
+.bg i:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c,var(--accent));box-shadow:0 0 8px var(--c,var(--accent))}
+.ab .lead{font-size:clamp(1.2rem,2.2vw,1.5rem);line-height:1.5;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.ab p{color:var(--muted)}.ab p mark,.ab .lead mark{color:var(--ink)}
+mark{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--accent) 32%,transparent) 0);padding:0 2px;border-radius:2px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 0;padding:0;list-style:none}
+.facts li{padding:14px 16px;border-radius:14px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);transition:transform .2s,border-color .2s}
+.facts li:hover{transform:translateY(-3px);border-color:var(--accent)}
+.facts b{display:block;color:var(--accent);font-size:.98rem}.facts span{font-size:.82rem;color:var(--muted)}
+.jr{margin-top:96px}.jr h3{font-size:clamp(1.4rem,3vw,1.9rem);margin-bottom:36px}
+.jw{position:relative}
+.jline{position:absolute;left:0;right:0;top:6px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--v),var(--accent));box-shadow:0 0 14px var(--accent);transform-origin:left;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.js .jline{transform:scaleX(0)}.js .jr.go .jline{transform:scaleX(1)}
+.jl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;perspective:900px}
+.jl li{position:relative;padding-top:34px}
+.jl li:before{content:"";position:absolute;top:0;left:14px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 20%,transparent),0 0 16px var(--accent)}
+.jc{height:100%;padding:16px;border-radius:16px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);transition:transform .3s,border-color .3s,box-shadow .3s}
+.jl li:hover .jc{transform:translateY(-6px) rotateX(4deg);border-color:var(--accent);box-shadow:0 14px 34px color-mix(in srgb,var(--accent) 18%,transparent)}
+.jc time{font-size:.8rem;font-weight:600;color:var(--v)}.jc h4{font-size:1rem;margin:4px 0 8px;line-height:1.3}.jc p{font-size:.88rem;margin:0;color:var(--muted)}
+@media(max-width:900px){.abt{grid-template-columns:1fr;gap:48px}.pf{max-width:320px;padding:0 16px 28px}.soc a{overflow-wrap:anywhere}.jr{margin-top:72px}}
+@media(max-width:1060px){.jl{grid-template-columns:1fr;gap:16px;padding-left:34px}.jl li{padding-top:0}.jl li:before{top:22px;left:-40px}
+.jline{left:0;right:auto;top:0;bottom:0;width:2px;height:auto;transform-origin:top;background:linear-gradient(var(--accent),var(--v))}
+.js .jline{transform:scaleY(0)}.js .jr.go .jline{transform:scaleY(1)}}
+@media(max-width:520px){.facts{grid-template-columns:1fr}.abt{overflow-x:clip}}
+@media(prefers-reduced-motion:reduce){.fl,.bd:before,.bg i{animation:none}.pc,.jc,.jline,.facts li{transition:none}}
+</style>
 </head>
-
 <body>
-
-    <!-- NAVBAR -->
-
-    <nav>
-
-        <div class="logo">
-            OM
-        </div>
-
-        <ul>
-
-            <li><a href="#home">Home</a></li>
-
-            <li><a href="#about">About</a></li>
-
-            <li><a href="#skills">Skills</a></li>
-
-            <li><a href="#projects">Projects</a></li>
-
-            <li><a href="#contact">Contact</a></li>
-
-        </ul>
-
-    </nav>
-
-    <!-- HERO SECTION -->
-
-    <section id="home" class="hero">
-
-        <div class="hero-container">
-
-            <div class="hero-text">
-
-                <p class="welcome">
-                    👋 Welcome To My Portfolio
-                </p>
-
-                <h1>
-
-                    Hi, I'm
-
-                    <span>
-                        Om Panchal
-                    </span>
-
-                </h1>
-
-                <h2>
-                    AI & Automation Developer
-                </h2>
-
-                <p>
-
-                    Building AI-powered solutions using Machine Learning,
-                    Computer Vision, Deep Learning and Workflow Automation.
-
-                </p>
-
-                <div class="hero-buttons">
-
-                    <a href="#projects" class="btn">
-                        View Projects
-                    </a>
-
-                   <a href="om_panchal_resume.pdf"
-                        download="om_panchal_resume.pdf"
-                        class="btn">
-                        Download Resume
-                   </a>
-
-                </div>
-
-            </div>
-
-            <div class="hero-image">
-
-                <img src="images/profile.jpeg"
-                    alt="Om Panchal">
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ABOUT -->
-
-    <section id="about" class="about">
-
-        <h2 class="section-title">
-            About Me
-        </h2>
-
-        <div class="about-card">
-
-            <p>
-
-                I am a B.Tech Information Technology student passionate
-                about Artificial Intelligence, Machine Learning,
-                Computer Vision and Workflow Automation.
-
-                I enjoy building real-world AI systems using Python,
-                TensorFlow, OpenCV, MediaPipe, n8n and modern AI APIs.
-
-            </p>
-
-        </div>
-
-    </section>
-
-    <!-- SKILLS -->
-
-    <section id="skills" class="skills">
-
-        <h2 class="section-title">
-            Skills
-        </h2>
-
-        <div class="skills-grid">
-
-            <div class="skill-card">
-
-                <h3>AI & ML</h3>
-
-                <ul>
-                    <li>TensorFlow</li>
-                    <li>Keras</li>
-                    <li>PyTorch</li>
-                    <li>Scikit-Learn</li>
-                    <li>CNN</li>
-                </ul>
-
-            </div>
-
-            <div class="skill-card">
-
-                <h3>Computer Vision</h3>
-
-                <ul>
-                    <li>OpenCV</li>
-                    <li>MediaPipe</li>
-                    <li>Image Processing</li>
-                    <li>Object Detection</li>
-                </ul>
-
-            </div>
-
-            <div class="skill-card">
-
-                <h3>Automation</h3>
-
-                <ul>
-                    <li>n8n</li>
-                    <li>Twilio</li>
-                    <li>Make.com</li>
-                    <li>Webhooks</li>
-                </ul>
-
-            </div>
-
-            <div class="skill-card">
-
-                <h3>Development</h3>
-
-                <ul>
-                    <li>Python</li>
-                    <li>JavaScript</li>
-                    <li>HTML</li>
-                    <li>CSS</li>
-                    <li>GitHub</li>
-                </ul>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- PROJECTS -->
-
-    <section id="projects" class="projects">
-
-        <h2 class="section-title">
-
-            Featured Projects
-
-        </h2>
-
-        <p class="section-subtitle">
-
-            Real-world AI solutions combining
-            Machine Learning, Computer Vision,
-            Deep Learning and Workflow Automation.
-
-         </p>
-
-        <div class="projects-grid">
-
-            <!-- PROJECT 1 -->
-
-            <div class="project-card">
-
-               <img src="images/fleet.jpg"
-                    alt="AI Fleet Safety Assistant"
-                    class="project-image">
-
-                <h3>
-                    AI Fleet Safety Assistant
-                </h3>
-
-                <p>
-
-                    AI-powered driver monitoring system using OpenCV,
-                    MediaPipe, n8n and Twilio.
-
-                    Detects driver drowsiness, captures screenshots,
-                    stores reports and sends WhatsApp alerts +
-                    emergency phone calls automatically.
-
-                </p>
-                
-                <ul class="project-features">
-
-                <li>Real-time Sleep Detection</li>
-
-                <li>Face & Eye Tracking</li>
-
-                <li>Screenshot Capture</li>
-
-                <li>CSV Incident Logging</li>
-
-                <li>WhatsApp Alerts</li>
-
-                <li>Emergency Phone Calls</li>
-
-                </ul>
-
-                <div class="workflow">
-
-                Camera
-                → OpenCV
-                → Sleep Detection
-                → Screenshot
-                → n8n
-                → Twilio
-                → WhatsApp + Call
-
-                </div>
-
-                <div class="tags">
-
-                    <span>Python</span>
-                    <span>OpenCV</span>
-                    <span>MediaPipe</span>
-                    <span>n8n</span>
-                    <span>Twilio</span>
-
-                </div>
-
-                <div class="project-buttons">
-
-                    <a href="https://github.com/om6550\AI-Fleet-Safety-Assistant"
-                    target="_blank">
-
-                    GitHub
-
-                    </a>
-
-                   <a href="YOUR_YOUTUBE_DEMO_LINK"
-                    target="_blank">
-
-                    Live Demo
-
-                    </a>
-
-                </div>
-
-            </div>
-
-            <!-- PROJECT 2 -->
-
-            <div class="project-card">
-
-                <img src="images/crop.png"
-                    alt="Crop Disease Detection"
-                    class="project-image">
-
-                <h3>
-                🌱  Crop Disease Detection
-                </h3>
-
-                <p>
-
-                    CNN-based crop disease classifier trained on
-                    PlantVillage dataset.
-
-                    Training Accuracy: 98.98%
-
-                    Validation Accuracy: 94.69%
-
-                    Real-time prediction using Streamlit.
-
-                </p>
-
-                <ul class="project-features">
-
-                <li>Upload Leaf Image</li>
-
-                <li>Disease Prediction</li>
-
-                <li>Healthy vs Diseased Detection</li>
-
-                <li>Streamlit Deployment</li>
-
-                <li>Real-time Results</li>
-
-                </ul>
-
-                <div class="tags">
-
-                    <span>TensorFlow</span>
-                    <span>Keras</span>
-                    <span>CNN</span>
-                    <span>Streamlit</span>
-
-                </div>
-
-                <div class="project-buttons">
-
-                    <a href="https://github.com/om6550/Crop-Disease-Detection"
-                    target="_blank">
-
-                    GitHub
-
-                    </a>
-
-                   <a href="https://crop-disease-detection-nhbriks9nzwkwik4zavajo.streamlit.app/"
-                    target="_blank">
-
-                    Live Demo
-
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ACHIEVEMENTS -->
-
-    <section class="stats">
-
-        <div class="stat-box">
-
-            <h3>2+</h3>
-            <p>AI Projects</p>
-
-        </div>
-
-        <div class="stat-box">
-
-            <h3>94.69%</h3>
-            <p>Validation Accuracy</p>
-
-        </div>
-
-        <div class="stat-box">
-
-            <h3>21</h3>
-            <p>Internship Tasks</p>
-
-        </div>
-
-        <div class="stat-box">
-
-            <h3>100%</h3>
-            <p>Project Completion</p>
-
-        </div>
-
-    </section>
-
-    <!-- CONTACT -->
-
-    <section id="contact" class="contact">
-
-        <h2 class="section-title">
-            Contact Me
-        </h2>
-
-        <div class="contact-card">
-
-            <p>📧 Email: ompanchal6550@gmail.com</p>
-
-            <p>💻 GitHub: https://github.com/om6550</p>
-
-            <p>🔗 LinkedIn: https://www.linkedin.com/in/om-panchal-057544414/</p>
-
-            <p>📍 Gujarat, India</p>
-
-        </div>
-
-    </section>
-
-    <!-- FOOTER -->
-
-    <footer>
-
-        <p>
-            © 2026 Om Panchal | AI Engineer Portfolio
-        </p>
-
-    </footer>
-
+<header><div class="w nav">
+<b>Om Panchal</b>
+<ul class="menu" id="menu"><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li></ul>
+<div><button class="ib" id="theme" aria-label="Switch to light theme" type="button">☾</button> <button class="ib" id="burger" aria-label="Open menu" aria-expanded="false" type="button">☰</button></div>
+</div></header>
+
+<main class="w">
+<section class="hero">
+<div>
+<h1>Om Panchal</h1>
+<p class="role" id="role">AI/ML Engineering Enthusiast</p>
+<p>B.Tech Information Technology student at MBIT, Anand (expected 2027). I build practical computer vision, deep learning and local LLM projects, and I'm looking for internships where I can keep learning by shipping.</p>
+<div class="btns"><a class="btn p" href="#projects">Explore projects</a><a class="btn" href="om_panchal_resume.pdf" download>Download resume</a><a class="btn" href="#contact">Contact me</a></div>
+<p class="soc"><a href="https://github.com/om6550" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/ompanchal77/" rel="noopener">LinkedIn</a></p>
+</div>
+<div id="scene" role="img" aria-label="Decorative rotating 3D network of connected points"></div>
+</section>
+
+<section id="about">
+<div class="abt">
+<div class="pf" id="pf"><div class="fl"><div class="pc">
+<span class="gl"></span><div class="bd"></div>
+<div class="pi"><img src="assets/profile.jpeg" alt="Portrait of Om Panchal" width="400" height="500" loading="lazy" onerror="this.closest('.pf').classList.add('noimg')"></div>
+<div class="nm"><b>Om Panchal</b><span>AI/ML Engineering Enthusiast</span></div>
+<span class="bg" style="top:6%;left:-14px;--c:#38bdf8;--d:0s"><i>Python</i></span><span class="bg" style="top:44%;left:-34px;--c:#a78bfa;--d:-1.5s"><i>Computer Vision</i></span><span class="bg" style="bottom:16%;left:-10px;--c:#22d3ee;--d:-3s"><i>Deep Learning</i></span><span class="bg" style="top:16%;right:-14px;--c:#22d3ee;--d:-0.8s"><i>AI/ML</i></span><span class="bg" style="top:54%;right:-28px;--c:#38bdf8;--d:-2.2s"><i>Generative AI</i></span><span class="bg" style="bottom:8%;right:-8px;--c:#a78bfa;--d:-3.5s"><i>RAG</i></span>
+</div></div></div>
+<div class="ab"><h2 class="reveal">About me</h2>
+<p class="lead reveal">I'm Om Panchal, a <mark>B.Tech Information Technology</mark> student with a background in <mark>Mechanical Engineering</mark> and a passion for building intelligent software.</p>
+<p class="reveal">I explore <mark>AI</mark>, <mark>machine learning</mark>, <mark>computer vision</mark> and <mark>generative AI</mark> by turning ideas into practical applications.</p>
+<p class="reveal">I completed my Mechanical Engineering diploma in 2024, then switched to IT out of interest in software and intelligent systems. Since then I've learned by building, with hands-on project work in <mark>computer vision</mark>, <mark>deep learning</mark>, <mark>generative AI</mark> and <mark>Python</mark> development, plus a <mark>21-day AI Engineering internship</mark> in 2026.</p>
+<p class="reveal">I'm still learning, and I enjoy practical projects I can take all the way to a working demo.</p>
+<ul class="facts reveal"><li><b>B.Tech IT</b><span>MBIT, Anand · expected 2027</span></li><li><b>Mechanical Diploma</b><span>Completed in 2024</span></li><li><b>AI Engineering intern</b><span>21 days · 2026</span></li></ul>
+</div></div>
+<div class="jr" id="jr"><h3 class="reveal">My journey</h3>
+<div class="jw"><div class="jline" aria-hidden="true"></div>
+<ol class="jl">
+<li class="reveal"><div class="jc"><time>2024</time><h4>Mechanical Engineering Diploma</h4><p>Completed at Bhailalbhai and Bhikhabhai Institute of Technology.</p></div></li>
+<li class="reveal"><div class="jc"><time>2024 – 2027 (expected)</time><h4>B.Tech, Information Technology</h4><p>Started July 2024 at MBIT, Anand, to focus on software and intelligent systems.</p></div></li>
+<li class="reveal"><div class="jc"><time>May – June 2026</time><h4>AI Engineering Internship</h4><p>21 days at M And T TechnoGuide Infosoft Pvt. Ltd. Python, OpenCV, TensorFlow and n8n.</p></div></li>
+<li class="reveal"><div class="jc"><time>2026</time><h4>Generative AI and AI automation</h4><p>Agentic AI Business Operations Copilot with RAG, local LLMs (Ollama) and n8n workflows.</p></div></li>
+<li class="reveal"><div class="jc"><time>2026</time><h4>Practical AI/ML development</h4><p>Crop Disease Detection and AI Fleet Safety Assistant, using deep learning and computer vision.</p></div></li>
+</ol></div></div>
+</section>
+
+<section id="skills"><h2 class="reveal">Skills</h2>
+<div class="grid">
+<div class="sk reveal"><h3>Programming</h3><p>Python, SQL, HTML, CSS</p></div>
+<div class="sk reveal"><h3>AI/ML</h3><p>Machine Learning, Deep Learning, TensorFlow, Keras, Scikit-learn</p></div>
+<div class="sk reveal"><h3>Generative AI</h3><p>RAG, LLMs, Prompt Engineering, ChromaDB, Sentence Transformers, Ollama</p></div>
+<div class="sk reveal"><h3>Computer vision</h3><p>OpenCV, MediaPipe, CNN</p></div>
+<div class="sk reveal"><h3>Development</h3><p>Streamlit, SQLite, Git, GitHub</p></div>
+<div class="sk reveal"><h3>Automation and AI tools</h3><p>n8n, Make.com, HTTP Requests, Antigravity, Claude, Gemini, ChatGPT, Prompt Engineering</p></div>
+</div></section>
+
+<section id="projects"><h2 class="reveal">Projects</h2>
+
+<article class="card f reveal"><div class="ch">
+<img class="shot" src="assets/agentic.png" alt="Agentic AI Business Operations Copilot screenshot" loading="lazy">
+<div><h3>Agentic AI Business Operations Copilot</h3><p class="sub">Built for Laxmi Engineering Trailer</p>
+<p>An assistant where a router agent sends each question to the right capability: business knowledge retrieval (RAG), product and inventory information, customer management, and quotation preparation and review. The LLM runs locally through Ollama, and n8n handles workflow automation.</p>
+<ul class="chips"><li>Python</li><li>Streamlit</li><li>SQLite</li><li>ChromaDB</li><li>Sentence Transformers</li><li>Ollama</li><li>Pydantic</li><li>Requests</li><li>n8n</li></ul>
+<a class="btn" href="https://github.com/om6550/agentic-business-copilot/" rel="noopener">GitHub repository</a></div></div>
+<details><summary>View details</summary><div class="det">
+<div><h4>Problem</h4><p>Laxmi Engineering Trailer needed one assistant for questions about business knowledge, products and inventory, customers and quotations.</p>
+<h4>Features</h4><ul><li>Agent-based question routing</li><li>RAG over business knowledge</li><li>Customer, product and inventory information</li><li>Quotation preparation and review</li><li>Human approval for important actions</li></ul></div>
+<div><h4>Technical architecture</h4><p>Streamlit interface; a router agent; RAG using all-MiniLM-L6-v2 embeddings from Sentence Transformers stored in ChromaDB; SQLite for structured data; local inference with Ollama; Python Requests for HTTP communication; n8n for workflow automation.</p>
+<h4>Limitations</h4><p>It currently runs locally with Ollama and is not deployed publicly.</p></div>
+</div></details></article>
+
+<article class="card reveal"><div class="ch">
+<img class="shot" src="assets/fleet.jpg" alt="AI Fleet Safety Assistant screenshot" loading="lazy">
+<div><h3>AI Fleet Safety Assistant</h3><p class="sub">Computer vision driver monitoring</p>
+<p>Tracks the driver's face and eyes from a live video feed to detect drowsiness. On fatigue it sounds an alarm, saves a screenshot, logs the event to CSV, and sends a WhatsApp alert and emergency call through n8n and Twilio.</p>
+<ul class="chips"><li>Python</li><li>OpenCV</li><li>MediaPipe</li><li>n8n</li><li>Twilio</li></ul>
+<a class="btn" href="https://github.com/om6550/AI-Fleet-Safety-Assistant" rel="noopener">GitHub repository</a></div></div>
+<details><summary>View details</summary><div class="det">
+<div><h4>Problem</h4><p>Monitor driver alertness in real time and raise an alert when fatigue is detected.</p>
+<h4>Features</h4><ul><li>Face and eye tracking</li><li>Drowsiness detection and alarm</li><li>Screenshot capture and CSV incident log</li><li>WhatsApp alert and emergency call</li></ul></div>
+<div><h4>Technical architecture</h4><p>Live video feed, MediaPipe facial landmarks, threshold-based detection, then alarm, logging, and n8n and Twilio automation for alerts.</p>
+<h4>Development challenge</h4><p>Tuning detection thresholds to reduce false positives.</p></div>
+</div></details></article>
+
+<article class="card reveal"><div class="ch">
+<img class="shot" src="assets/crop.png" alt="Crop Disease Detection app screenshot" loading="lazy">
+<div><h3>Crop Disease Detection Using CNN</h3><p class="sub">Deep learning image classification</p>
+<p>A CNN trained on the PlantVillage dataset to classify crop diseases from leaf images, reaching 98.98% training and 94.69% validation accuracy. A Streamlit app returns a prediction from an uploaded leaf photo.</p>
+<ul class="chips"><li>Python</li><li>TensorFlow</li><li>Keras</li><li>Streamlit</li></ul>
+<div class="btns" style="margin:0"><a class="btn" href="https://github.com/om6550/Crop-Disease-Detection" rel="noopener">GitHub repository</a><a class="btn" href="https://crop-disease-detection-nhbriks9nzwkwik4zavajo.streamlit.app/" rel="noopener">Live demo</a></div></div></div>
+<details><summary>View details</summary><div class="det">
+<div><h4>Problem</h4><p>Help farmers identify crop diseases quickly so they can act early and reduce crop loss.</p>
+<h4>Features</h4><ul><li>Leaf image classification</li><li>Data augmentation</li><li>Real-time prediction in Streamlit</li></ul></div>
+<div><h4>Technical architecture</h4><p>PlantVillage images, preprocessing and augmentation, a CNN built with TensorFlow and Keras, served through Streamlit.</p>
+<h4>Limitations</h4><p>Validation accuracy is about 4 points below training accuracy. PlantVillage images are taken under controlled conditions, so field photos may perform differently.</p></div>
+</div></details></article>
+
+</section>
+
+<section id="experience" class="two">
+<div class="reveal"><h2>Experience</h2><ul class="tl"><li><h3>AI Engineer Intern</h3><p class="when">M And T TechnoGuide Infosoft Pvt. Ltd, Anand · May–June 2026 · 21 days</p>
+<p>Built and deployed AI projects with Python, OpenCV, TensorFlow and n8n. Worked on machine learning models, computer vision pipelines and workflow automation, and integrated trained models with automation platforms.</p></li></ul>
+<h2 style="margin-top:36px">Certificates</h2><ul class="tl"><li><h3>Azure AI Fundamentals (AI-900)</h3><p class="when">Microsoft Learn</p></li><li><h3>AI Agents Bootcamp</h3><p class="when">LetsUpgrade</p></li><li><h3>Create Computer Vision Solutions with Azure AI Vision</h3><p class="when">Microsoft Learn</p></li></ul></div>
+<div class="reveal"><h2>Education</h2><ul class="tl">
+<li><h3>B.Tech, Information Technology</h3><p class="when">Madhuben &amp; Bhanubhai Patel Institute of Technology (CVM), Anand · July 2024 – present</p><p>CGPA 8.20. Expected graduation 2027.</p></li>
+<li><h3>Diploma, Mechanical Engineering</h3><p class="when">Bhailalbhai and Bhikhabhai Institute of Technology, Vallabh Vidyanagar · 2024</p><p>First Division.</p></li>
+<li><h3>SSC (10th Standard)</h3><p class="when">Laksh School of Science, Bamanva · 2020</p><p>67.67%.</p></li></ul></div>
+</section>
+
+<section id="contact" class="reveal"><h2>Contact</h2>
+<p>Open to AI/ML internships and entry-level roles. The form opens your email app with the message filled in.</p>
+<form id="cf"><div><label for="n">Your name</label><input id="n" required autocomplete="name"></div>
+<div><label for="m">Message</label><textarea id="m" rows="4" required></textarea></div>
+<div class="btns" style="margin:0"><button class="btn p" type="submit">Send by email</button><a class="btn" href="om_panchal_resume.pdf" download>Download resume</a></div></form>
+<p class="soc" style="margin-top:18px"><a href="mailto:ompanchal6550@gmail.com">ompanchal6550@gmail.com</a><a href="https://www.linkedin.com/in/ompanchal77/" rel="noopener">LinkedIn</a><a href="https://github.com/om6550" rel="noopener">GitHub</a></p>
+</section>
+</main>
+<footer><div class="w">© 2026 Om Panchal</div></footer>
+<button class="ib btn" id="top" aria-label="Back to top" type="button">↑</button>
+
+<script>
+(function(){
+var d=document,R=matchMedia("(prefers-reduced-motion:reduce)").matches,$=function(s){return d.querySelector(s)};
+var th=$("#theme");function sync(){var l=d.documentElement.dataset.theme==="light";th.textContent=l?"☀":"☾";th.setAttribute("aria-label",l?"Switch to dark theme":"Switch to light theme")}sync();
+th.onclick=function(){var n=d.documentElement.dataset.theme==="light"?"dark":"light";d.documentElement.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}sync();if(window.__tint)window.__tint()};
+var b=$("#burger"),m=$("#menu");b.onclick=function(){var o=m.classList.toggle("open");b.setAttribute("aria-expanded",o)};
+m.onclick=function(e){if(e.target.tagName==="A"){m.classList.remove("open");b.setAttribute("aria-expanded","false")}};
+var t=$("#top");addEventListener("scroll",function(){t.classList.toggle("on",scrollY>600)},{passive:true});t.onclick=function(){scrollTo({top:0})};
+$("#cf").onsubmit=function(e){e.preventDefault();location.href="mailto:ompanchal6550@gmail.com?subject="+encodeURIComponent("Portfolio message from "+$("#n").value)+"&body="+encodeURIComponent($("#m").value)};
+if(!R){var roles=["AI/ML Engineering Enthusiast","Python Developer","B.Tech IT Student","Computer Vision Learner"],i=0,r=$("#role");setInterval(function(){i=(i+1)%roles.length;r.style.opacity=0;setTimeout(function(){r.textContent=roles[i];r.style.opacity=1},250)},2800);r.style.transition="opacity .25s"}
+function load(src,cb){var s=d.createElement("script");s.src=src;s.onload=cb;s.onerror=function(){};d.head.appendChild(s)}
+function idle(f){(window.requestIdleCallback||function(x){setTimeout(x,300)})(f)}
+if(!R)idle(function(){load("https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js",function(){load("https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js",function(){
+gsap.registerPlugin(ScrollTrigger);d.querySelectorAll(".reveal").forEach(function(el){gsap.set(el,{autoAlpha:0})});ScrollTrigger.batch(".reveal",{start:"top 88%",once:true,onEnter:function(e){gsap.fromTo(e,{autoAlpha:0,y:24},{autoAlpha:1,y:0,duration:.6,stagger:.08,ease:"power2.out"})}});
+})})});
+var sc=$("#scene");
+if(!R&&sc&&matchMedia("(min-width:360px)").matches){idle(function(){load("https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",function(){
+try{var W=sc.clientWidth,H=sc.clientHeight,rd=new THREE.WebGLRenderer({antialias:true,alpha:true});rd.setPixelRatio(Math.min(devicePixelRatio,2));rd.setSize(W,H);sc.appendChild(rd.domElement);
+var s=new THREE.Scene(),c=new THREE.PerspectiveCamera(50,W/H,.1,100);c.position.z=5;var g=new THREE.Group();s.add(g);
+var geo=new THREE.IcosahedronGeometry(1.7,1),col=function(){return new THREE.Color(getComputedStyle(d.documentElement).getPropertyValue("--accent").trim())};
+var wm=new THREE.LineBasicMaterial({color:col(),transparent:true,opacity:.55}),pm=new THREE.PointsMaterial({color:col(),size:.07});
+g.add(new THREE.LineSegments(new THREE.WireframeGeometry(geo),wm),new THREE.Points(geo,pm));
+var inner=new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(.9,0)),new THREE.LineBasicMaterial({color:col(),transparent:true,opacity:.35}));g.add(inner);
+window.__tint=function(){wm.color=col();pm.color=col();inner.material.color=col()};
+var mx=0,my=0;sc.addEventListener("pointermove",function(e){var q=sc.getBoundingClientRect();mx=(e.clientX-q.left)/q.width-.5;my=(e.clientY-q.top)/q.height-.5});
+var on=true;new IntersectionObserver(function(x){on=x[0].isIntersecting}).observe(sc);
+(function loop(){requestAnimationFrame(loop);if(!on)return;g.rotation.y+=.004;g.rotation.x+=(my*.8-g.rotation.x)*.05;inner.rotation.y-=.008;g.position.x+=(mx*.6-g.position.x)*.05;rd.render(s,c)})();
+addEventListener("resize",function(){var w=sc.clientWidth,h=sc.clientHeight;rd.setSize(w,h);c.aspect=w/h;c.updateProjectionMatrix()})}catch(e){}})})}
+
+if(!R&&"IntersectionObserver"in window)d.documentElement.classList.add("js");
+var jr=$("#jr");if(jr&&"IntersectionObserver"in window)new IntersectionObserver(function(x,o){if(x[0].isIntersecting){jr.classList.add("go");o.disconnect()}},{threshold:.25}).observe(jr);
+var pf=$("#pf");if(pf&&!R&&matchMedia("(hover:hover) and (pointer:fine)").matches){var pc=pf.querySelector(".pc"),raf=0,tilt=function(x,y){pc.style.setProperty("--rx",y+"deg");pc.style.setProperty("--ry",x+"deg")};
+pf.addEventListener("pointermove",function(e){var q=pf.getBoundingClientRect(),x=(e.clientX-q.left)/q.width-.5,y=(e.clientY-q.top)/q.height-.5;cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){tilt(x*18,-y*14)})});
+pf.addEventListener("pointerleave",function(){cancelAnimationFrame(raf);tilt(0,0)})}
+})();
+</script>
 </body>
-
 </html>
