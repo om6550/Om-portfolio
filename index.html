@@ -37,6 +37,7 @@ h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:700;letter-spacing:-.02em}
 .role{font-size:1.3rem;font-weight:600;color:var(--accent);min-height:2em;margin:12px 0}
 #scene{width:100%;max-width:400px;justify-self:center;aspect-ratio:1/1;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:radial-gradient(circle at 50% 40%,var(--tint),transparent 70%);position:relative}
 #scene canvas{width:100%;height:100%;display:block;border-radius:12px}
+#scene.nogl{background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--accent) 38%,transparent),transparent 42%),radial-gradient(circle at 72% 70%,color-mix(in srgb,#a78bfa 30%,transparent),transparent 55%),radial-gradient(circle at 50% 40%,var(--tint),transparent 70%)}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 16px}
 .btn{display:inline-block;padding:11px 20px;border-radius:8px;font-weight:600;font-size:.95rem;text-decoration:none;border:1.5px solid var(--accent);color:var(--accent);background:none;font-family:inherit;cursor:pointer;transition:transform .15s,background .15s}
 .btn:hover{background:var(--tint);transform:translateY(-2px)}.btn.p{background:var(--accent);color:var(--on)}.btn.p:hover{opacity:.9;background:var(--accent)}
@@ -134,7 +135,7 @@ mark{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--accent) 
 <div class="btns"><a class="btn p" href="#projects">Explore projects</a><a class="btn" href="om_panchal_resume.pdf" download>Download resume</a><a class="btn" href="#contact">Contact me</a></div>
 <p class="soc"><a href="https://github.com/om6550" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/ompanchal77/" rel="noopener">LinkedIn</a></p>
 </div>
-<div id="scene" role="img" aria-label="Decorative rotating 3D network of connected points"></div>
+<div id="scene" role="img" aria-label="Decorative 3D AI core with orbiting rings"></div>
 </section>
 
 <section id="about">
@@ -247,24 +248,91 @@ m.onclick=function(e){if(e.target.tagName==="A"){m.classList.remove("open");b.se
 var t=$("#top");addEventListener("scroll",function(){t.classList.toggle("on",scrollY>600)},{passive:true});t.onclick=function(){scrollTo({top:0})};
 $("#cf").onsubmit=function(e){e.preventDefault();location.href="mailto:ompanchal6550@gmail.com?subject="+encodeURIComponent("Portfolio message from "+$("#n").value)+"&body="+encodeURIComponent($("#m").value)};
 if(!R){var roles=["AI/ML Engineering Enthusiast","Python Developer","B.Tech IT Student","Computer Vision Learner"],i=0,r=$("#role");setInterval(function(){i=(i+1)%roles.length;r.style.opacity=0;setTimeout(function(){r.textContent=roles[i];r.style.opacity=1},250)},2800);r.style.transition="opacity .25s"}
-function load(src,cb){var s=d.createElement("script");s.src=src;s.onload=cb;s.onerror=function(){};d.head.appendChild(s)}
-function idle(f){(window.requestIdleCallback||function(x){setTimeout(x,300)})(f)}
+function load(src,cb,er){var s=d.createElement("script");s.src=src;s.onload=cb;s.onerror=er||function(){};d.head.appendChild(s)}
+function idle(f){(window.requestIdleCallback?function(x){requestIdleCallback(x,{timeout:1500})}:function(x){setTimeout(x,300)})(f)}
 if(!R)idle(function(){load("https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js",function(){load("https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js",function(){
 gsap.registerPlugin(ScrollTrigger);d.querySelectorAll(".reveal").forEach(function(el){gsap.set(el,{autoAlpha:0})});ScrollTrigger.batch(".reveal",{start:"top 88%",once:true,onEnter:function(e){gsap.fromTo(e,{autoAlpha:0,y:24},{autoAlpha:1,y:0,duration:.6,stagger:.08,ease:"power2.out"})}});
 })})});
+/* ===== HERO 3D SCENE: AI core with orbiting rings (Three.js r128, lazy-loaded) ===== */
 var sc=$("#scene");
-if(!R&&sc&&matchMedia("(min-width:360px)").matches){idle(function(){load("https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",function(){
-try{var W=sc.clientWidth,H=sc.clientHeight,rd=new THREE.WebGLRenderer({antialias:true,alpha:true});rd.setPixelRatio(Math.min(devicePixelRatio,2));rd.setSize(W,H);sc.appendChild(rd.domElement);
-var s=new THREE.Scene(),c=new THREE.PerspectiveCamera(50,W/H,.1,100);c.position.z=5;var g=new THREE.Group();s.add(g);
-var geo=new THREE.IcosahedronGeometry(1.7,1),col=function(){return new THREE.Color(getComputedStyle(d.documentElement).getPropertyValue("--accent").trim())};
-var wm=new THREE.LineBasicMaterial({color:col(),transparent:true,opacity:.55}),pm=new THREE.PointsMaterial({color:col(),size:.07});
-g.add(new THREE.LineSegments(new THREE.WireframeGeometry(geo),wm),new THREE.Points(geo,pm));
-var inner=new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(.9,0)),new THREE.LineBasicMaterial({color:col(),transparent:true,opacity:.35}));g.add(inner);
-window.__tint=function(){wm.color=col();pm.color=col();inner.material.color=col()};
-var mx=0,my=0;sc.addEventListener("pointermove",function(e){var q=sc.getBoundingClientRect();mx=(e.clientX-q.left)/q.width-.5;my=(e.clientY-q.top)/q.height-.5});
-var on=true;new IntersectionObserver(function(x){on=x[0].isIntersecting}).observe(sc);
-(function loop(){requestAnimationFrame(loop);if(!on)return;g.rotation.y+=.004;g.rotation.x+=(my*.8-g.rotation.x)*.05;inner.rotation.y-=.008;g.position.x+=(mx*.6-g.position.x)*.05;rd.render(s,c)})();
-addEventListener("resize",function(){var w=sc.clientWidth,h=sc.clientHeight;rd.setSize(w,h);c.aspect=w/h;c.updateProjectionMatrix()})}catch(e){}})})}
+if(sc&&matchMedia("(min-width:360px)").matches){idle(function(){load("https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",function(){
+var T=THREE,rd,on=true,dead=false,raf=0,last=0,t=0,intro=0,mx=0,my=0,tx=0,ty=0,hov=0,hb=0,st,io,mats=[],geos=[],halos=[];
+function css(n){return getComputedStyle(d.documentElement).getPropertyValue(n).trim()}
+function light(){return d.documentElement.getAttribute("data-theme")==="light"}
+function pal(){return light()?{a:"#0b63c5",b:"#7c3aed",c:"#0891b2"}:{a:"#38bdf8",b:"#a78bfa",c:"#06b6d4"}}
+/* material factory: k = palette key, f bit1 = glow (additive in dark theme), bit2 = emissive-only tint */
+function mk(M,o,k,f){var m=new M(o);m.userData={k:k,g:f&1,e:f&2};mats.push(m);return m}
+function ease(x){return 1-Math.pow(1-x,3)}
+try{
+rd=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:"low-power"});
+rd.setPixelRatio(Math.min(devicePixelRatio,2));            /* cap pixel ratio */
+rd.domElement.style.opacity=R?1:0;sc.appendChild(rd.domElement);
+var s=new T.Scene(),cam=new T.PerspectiveCamera(40,1,.1,50);
+s.fog=new T.Fog(css("--tint")||"#0c1a33",8,15);              /* subtle depth fade into panel colour */
+/* soft glow sprite shared by every halo (fake bloom, no post-processing) */
+var cv=d.createElement("canvas");cv.width=cv.height=64;var cx=cv.getContext("2d"),gr=cx.createRadialGradient(32,32,0,32,32,32);
+gr.addColorStop(0,"rgba(255,255,255,1)");gr.addColorStop(.35,"rgba(255,255,255,.35)");gr.addColorStop(1,"rgba(255,255,255,0)");cx.fillStyle=gr;cx.fillRect(0,0,64,64);
+var tex=new T.CanvasTexture(cv);
+function halo(k,sz,o){var p=new T.Sprite(mk(T.SpriteMaterial,{map:tex,transparent:true,opacity:o,depthWrite:false},k,1));p.scale.setScalar(sz);return p}
+/* hierarchy: g (float/scale) > tilt (mouse parallax) > spin (slow rotation) */
+var g=new T.Group(),tilt=new T.Group(),spin=new T.Group();s.add(g);g.add(tilt);tilt.add(spin);
+/* faceted glass core + glowing edges + bright inner nucleus */
+var cg=new T.IcosahedronGeometry(.85,1);geos.push(cg);
+spin.add(new T.Mesh(cg,mk(T.MeshStandardMaterial,{color:0x0b1a33,metalness:.4,roughness:.25,flatShading:true,transparent:true,opacity:.9,emissiveIntensity:.22},"a",2)));
+var eg=new T.EdgesGeometry(cg);geos.push(eg);spin.add(new T.LineSegments(eg,mk(T.LineBasicMaterial,{transparent:true,opacity:.85},"a",1)));
+var ng0=new T.IcosahedronGeometry(.3,1);geos.push(ng0);spin.add(new T.Mesh(ng0,mk(T.MeshBasicMaterial,{transparent:true,opacity:.95},"a",1)));
+var ch=halo("a",2.6,.55);spin.add(ch);
+/* neural shell: thin lattice + node points (counter-rotates) */
+var sg=new T.IcosahedronGeometry(1.25,1),se=new T.EdgesGeometry(sg);geos.push(sg,se);
+var shell=new T.Group();shell.add(new T.LineSegments(se,mk(T.LineBasicMaterial,{transparent:true,opacity:.3},"b",1)),new T.Points(sg,mk(T.PointsMaterial,{size:.07,transparent:true,opacity:.9,depthWrite:false},"c",1)));spin.add(shell);
+/* three tilted orbit rings, each with one slow node + halo */
+var nd=new T.SphereGeometry(.06,12,12);geos.push(nd);var orb=[],rm=[];
+[[1.45,[1.25,0,.3],.35,"a"],[1.8,[-.9,.4,.9],-.28,"b"],[2.1,[.35,0,-.8],.22,"c"]].forEach(function(r){
+var tg=new T.TorusGeometry(r[0],.011,6,160);geos.push(tg);var pv=new T.Object3D();pv.rotation.set(r[1][0],r[1][1],r[1][2]);
+var rmat=mk(T.MeshBasicMaterial,{transparent:true,opacity:.75},r[3],1);rm.push(rmat);pv.add(new T.Mesh(tg,rmat));
+var ob=new T.Object3D(),n=new T.Mesh(nd,mk(T.MeshBasicMaterial,{},r[3],1));n.position.x=r[0];n.add(halo(r[3],.55,.8));ob.add(n);pv.add(ob);orb.push([ob,r[2]]);spin.add(pv)});
+/* 90 drifting particles (under the 120 limit) */
+var N=90,pa=new Float32Array(N*3);for(var i=0;i<N;i++){var u=Math.random()*6.283,v=Math.acos(2*Math.random()-1),q=2.2+Math.random()*1.6;pa[i*3]=q*Math.sin(v)*Math.cos(u);pa[i*3+1]=q*Math.sin(v)*Math.sin(u);pa[i*3+2]=q*Math.cos(v)}
+var pg=new T.BufferGeometry();pg.setAttribute("position",new T.Float32BufferAttribute(pa,3));geos.push(pg);
+var dust=new T.Points(pg,mk(T.PointsMaterial,{size:.045,transparent:true,opacity:.7,depthWrite:false},"c",1));tilt.add(dust);
+/* lighting: cyan key, violet rim, dim ambient, pulsing core light */
+var key=new T.DirectionalLight(0x38bdf8,1.2),rim=new T.DirectionalLight(0xa78bfa,1.1),pl=new T.PointLight(0x38bdf8,1.1,6);
+key.position.set(3,4,5);rim.position.set(-4,-1,-3);s.add(key,rim,new T.AmbientLight(0x1b2a4a,.6),pl);
+/* recolour for dark/light theme (called by the theme toggle) */
+window.__tint=function(){var P=pal(),L=light();mats.forEach(function(m){var c=P[m.userData.k];if(m.userData.e)m.emissive.set(c);else m.color.set(c);if(m.userData.g)m.blending=L?T.NormalBlending:T.AdditiveBlending});
+s.fog.color.set(css("--tint")||"#0c1a33");if(R&&!dead)rd.render(s,cam)};
+window.__tint();
+/* one animation step: intro (1.5s ease), idle float/rotation, pulse, parallax, hover glow */
+function step(dt){var e=ease(intro/1.5),pu=.5+.5*Math.sin(t*1.3);
+rd.domElement.style.opacity=e;cam.position.z=8.5+(1-e)*2;g.scale.setScalar(.72+.28*e);
+spin.rotation.y+=dt*.18;shell.rotation.y-=dt*.1;shell.rotation.x+=dt*.05;dust.rotation.y-=dt*.03;g.position.y=Math.sin(t*.8)*.07;
+for(var i=0;i<orb.length;i++)orb[i][0].rotation.z+=dt*orb[i][1];
+tx+=(mx*.28-tx)*.06;ty+=(my*.28-ty)*.06;tilt.rotation.y=tx;tilt.rotation.x=ty;   /* +-0.14 rad = ~8 deg max */
+hb+=(hov-hb)*.08;key.intensity=1.2+.2*pu+.5*hb;pl.intensity=1.1+.4*pu+.7*hb;
+ch.material.opacity=Math.min(1,.5+.12*pu+.3*hb);ch.scale.setScalar(2.6+.2*pu);
+for(i=0;i<rm.length;i++)rm[i].opacity=Math.min(1,.75+.2*hb);
+rd.render(s,cam)}
+function frame(now){raf=requestAnimationFrame(frame);var dt=Math.min((now-last)/1000,.05);last=now;t+=dt;intro=Math.min(intro+dt,1.5);step(dt)}
+/* render only while the tab is visible and the hero is on screen */
+function sync(){if(R||dead)return;if(on&&!d.hidden){if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}}else if(raf){cancelAnimationFrame(raf);raf=0}}
+function fit(){var w=sc.clientWidth,h=sc.clientHeight;if(!w||!h)return;rd.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(R&&!dead)rd.render(s,cam)}
+var fr=0;function onR(){cancelAnimationFrame(fr);fr=requestAnimationFrame(fit)}
+function onM(e){var b=sc.getBoundingClientRect();mx=(e.clientX-b.left)/b.width-.5;my=(e.clientY-b.top)/b.height-.5}
+function onE(){hov=1}function onL(){hov=0;mx=my=0}
+function destroy(){if(dead)return;dead=true;cancelAnimationFrame(raf);cancelAnimationFrame(fr);raf=0;removeEventListener("resize",onR);d.removeEventListener("visibilitychange",sync);
+sc.removeEventListener("pointermove",onM);sc.removeEventListener("pointerenter",onE);sc.removeEventListener("pointerleave",onL);io&&io.disconnect();
+if(st){st.scrollTrigger&&st.scrollTrigger.kill();st.kill()}geos.forEach(function(x){x.dispose()});mats.forEach(function(x){x.dispose()});tex.dispose();rd.dispose();rd.domElement.remove()}
+window.__heroDestroy=destroy;addEventListener("pagehide",function(e){if(!e.persisted)destroy()});
+rd.domElement.addEventListener("webglcontextlost",function(e){e.preventDefault();destroy();sc.classList.add("nogl")});
+addEventListener("resize",onR);fit();
+if(R){intro=1.5;spin.rotation.y=.6;tilt.rotation.x=.12;step(0)}   /* reduced motion: one still frame, no loop */
+else{sc.addEventListener("pointermove",onM);sc.addEventListener("pointerenter",onE);sc.addEventListener("pointerleave",onL);
+if("IntersectionObserver"in window){io=new IntersectionObserver(function(x){on=x[0].isIntersecting;sync()});io.observe(sc)}
+d.addEventListener("visibilitychange",sync);sync();
+/* scroll: panel fades and drifts slightly (GSAP is loaded separately, so wait for it) */
+var tr=0;(function sg(){if(dead)return;if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);st=gsap.to(sc,{y:-24,opacity:.3,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:.6}})}else if(++tr<30)setTimeout(sg,300)})()}
+}catch(e){if(rd){try{rd.dispose()}catch(x){}}sc.classList.add("nogl");if(rd&&rd.domElement.parentNode)rd.domElement.remove()}   /* WebGL unavailable: CSS gradient fallback */
+},function(){sc.classList.add("nogl")})})}   /* CDN load failed: same fallback */
 
 if(!R&&"IntersectionObserver"in window)d.documentElement.classList.add("js");
 var jr=$("#jr");if(jr&&"IntersectionObserver"in window)new IntersectionObserver(function(x,o){if(x[0].isIntersecting){jr.classList.add("go");o.disconnect()}},{threshold:.25}).observe(jr);
